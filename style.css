@@ -1,0 +1,205 @@
+/* ===== RESET ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  color: white;
+  background-color: black;
+}
+
+/* ===== VIDEO ===== */
+video {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* ===== OVERLAY BASE ===== */
+.overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 2;
+  transition: opacity 1s ease;
+}
+.hidden { display: none; }
+.fadeOut { opacity: 0; transition: opacity 1.2s ease; }
+.fadeIn { opacity: 1; transition: opacity 1.2s ease; }
+
+/* ===== SURFACE SCREEN ===== */
+.overlay h1 {
+  font-size: 3em;
+  text-shadow: 0 0 25px rgba(255, 255, 255, 0.8);
+}
+.sub {
+  font-size: 1.2em;
+  margin-top: 10px;
+  opacity: 0.9;
+}
+#diveButton {
+  margin-top: 40px;
+  padding: 12px 28px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #00bcd4, #2196f3);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(0, 188, 212, 0.6);
+  transition: all 0.3s ease;
+}
+#diveButton:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(0, 188, 212, 0.8);
+}
+
+/* ===== DEEP SEA ===== */
+#deepOverlay {
+  background: rgba(0, 0, 20, 0.4);
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  overflow: hidden;
+}
+.light {
+  position: absolute;
+  width: 100%; height: 100%;
+  background: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.1), transparent 70%);
+  animation: beam 4s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+@keyframes beam {
+  0%,100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+/* CREATURES */
+.creature {
+  position: absolute;
+  cursor: pointer;
+  transition: transform 0.4s ease, filter 0.4s ease;
+  z-index: 2;
+}
+.creature:hover {
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 25px cyan);
+}
+
+/* animations略缩:同之前游动动画保持一致 */
+.dolphin { width: 180px; top: 40%; left: -200px; animation: dolphinSwim 22s linear infinite; }
+@keyframes dolphinSwim {
+  0% { transform: translate(0,0) scaleX(1); left: -200px; }
+  50% { transform: translate(600px,-20px) scaleX(1.05); }
+  100% { left: 110%; transform: translate(0,0) scaleX(1); }
+}
+.fish { width:160px; bottom:30%; right:-180px; animation: fishSwim 18s linear infinite; }
+@keyframes fishSwim {
+  0% { transform: translate(0,0) scaleX(-1); right:-200px; }
+  50% { transform: translate(-600px,20px) scaleX(-1.05); }
+  100% { right:110%; transform:translate(0,0) scaleX(-1); }
+}
+.smallfish { width:100px; opacity:0.8; animation: drift 25s ease-in-out infinite; }
+@keyframes drift {
+  0%,100%{transform:translate(0,0)rotate(0);}
+  50%{transform:translate(150px,-30px)rotate(3deg);}
+}
+.turtle { width:220px; top:60%; left:-250px; animation:turtleSwim 30s linear infinite;}
+@keyframes turtleSwim{
+  0%{left:-250px;}50%{transform:translate(600px,-40px);}100%{left:110%;}
+}
+.shark { width:300px; bottom:25%; right:-300px; animation:sharkGlide 28s linear infinite;}
+@keyframes sharkGlide{
+  0%{right:-300px;transform:scaleX(-1);}
+  50%{transform:translate(-600px,10px)scaleX(-1.02);}
+  100%{right:110%;}
+}
+
+/* ===== ANATOMY ===== */
+#anatomyOverlay {
+  background: rgba(0, 10, 30, 0.95);
+  z-index: 5;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+#anatomyImage {
+  width: 60%; max-width: 700px;
+  border-radius: 15px;
+  box-shadow: 0 0 40px rgba(0, 200, 255, 0.5);
+  margin-bottom: 20px;
+}
+#animalText { font-size:1.1rem; max-width:600px; text-align:center; color:#b3e5fc; margin-bottom:25px; }
+#backButton {
+  padding: 12px 28px; border: none; border-radius: 25px;
+  background: linear-gradient(135deg, #0d47a1, #1976d2);
+  color: white; font-size: 1rem; cursor: pointer;
+  box-shadow: 0 0 20px rgba(25,118,210,0.6);
+  transition: all 0.3s ease;
+}
+#backButton:hover { transform: scale(1.1); }
+
+/* ===== TEXT LAYER ===== */
+#textLayer {
+  position: absolute; top: 25%; left: 50%;
+  transform: translateX(-50%);
+  text-align: center; z-index: 5;
+  color: #e0f7fa; pointer-events: none;
+}
+.title {
+  font-family:'Orbitron',sans-serif;
+  font-size:4.5em; letter-spacing:8px; text-transform:uppercase;
+  font-weight:700; background:linear-gradient(90deg,#00bcd4,#2196f3,#00bcd4);
+  background-size:300%; -webkit-background-clip:text; color:transparent;
+  animation: shimmer 10s linear infinite, fadeInText 3s ease-in-out forwards;
+  opacity:0;
+}
+@keyframes shimmer{0%{background-position:0;}100%{background-position:200%;}}
+@keyframes fadeInText{to{opacity:1;}}
+.subtitle{
+  font-size:1.4em;font-weight:300;font-style:italic;margin-top:12px;
+  letter-spacing:2px;opacity:0;animation:subtitleFade 4s ease 2s forwards;
+  text-shadow:0 0 20px rgba(0,188,212,0.4);
+}
+@keyframes subtitleFade{to{opacity:0.8;}}
+
+#narrativeText{margin-top:120px;height:40px;overflow:hidden;}
+#narrativeLine{
+  font-size:1.1em;font-weight:300;color:rgba(200,230,255,0.85);
+  opacity:0;transform:translateY(20px);
+  transition:all 2s ease;letter-spacing:1px;
+  text-shadow:0 0 10px rgba(0,188,212,0.3);
+}
+#narrativeLine.active{opacity:1;transform:translateY(0);}
+
+/* ===== CLICK RIPPLE ===== */
+.ripple {
+  position: fixed; width: 80px; height: 80px;
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(0,188,212,0.3), transparent 70%);
+  transform: scale(0); animation: rippleSpread 2s ease-out;
+  z-index: 6;
+}
+@keyframes rippleSpread { to { transform: scale(8); opacity: 0; } }
+
+/* ===== CLICK BUBBLE ===== */
+.bubble {
+  position: absolute;
+  width: 15px; height: 15px;
+  background: radial-gradient(circle, rgba(0,255,255,0.6), transparent 70%);
+  border-radius: 50%; animation: floatUp 6s ease-in-out;
+  pointer-events: none;
+}
+@keyframes floatUp {
+  0%{transform:translateY(0)scale(1);opacity:1;}
+  100%{transform:translateY(-150px)scale(0.5);opacity:0;}
+}

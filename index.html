@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Into the Deep | Zoe Leung</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Orbitron:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- 海面场景 -->
+    <video autoplay muted loop id="surfaceVideo">
+      <source src="sea.mp4" type="video/mp4" />
+    </video>
+
+    <div class="overlay" id="surfaceOverlay">
+      <h1>Project 2: Into the Deep</h1>
+      <p class="sub">An Interactive Deep-Sea Exploration</p>
+      <button id="diveButton">Dive Into the Deep</button>
+    </div>
+
+    <!-- 深海场景 -->
+    <video id="deepVideo" muted loop>
+      <source src="deepsea.mp4" type="video/mp4" />
+    </video>
+
+    <div class="overlay hidden" id="deepOverlay">
+      <div class="light"></div>
+
+      <!-- 海洋生物 -->
+      <img src="animal1.png" class="creature swim dolphin" id="dolphin" alt="Dolphin" />
+      <img src="animal2.png" class="creature swim fish" id="fish" alt="Fish" />
+      <img src="fish.png" class="creature swim smallfish" alt="Small Fish" />
+      <img src="fish2.png" class="creature swim smallfish2" alt="Small Fish 2" />
+      <img src="seaturtle.png" class="creature swim turtle" alt="Sea Turtle" />
+      <img src="shark.png" class="creature swim shark" alt="Shark" />
+    </div>
+
+    <!-- 解剖图界面 -->
+    <div id="anatomyOverlay" class="hidden">
+      <img id="anatomyImage" src="" alt="Anatomy View" />
+      <p id="animalText"></p>
+      <button id="backButton">Back to Deep Sea</button>
+    </div>
+
+    <!-- 文字层 -->
+    <div id="textLayer">
+      <h1 class="title">INTO THE DEEP</h1>
+      <p class="subtitle">Drift beyond light, where silence glows.</p>
+      <div id="narrativeText">
+        <p id="narrativeLine"></p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
